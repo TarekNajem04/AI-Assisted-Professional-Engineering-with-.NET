@@ -28,6 +28,7 @@
 - Chapter 3 — Section 5: Building Deterministic AI Interactions ([v0.3.4](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.3.4))
 - Chapter 3 — Section 6: State Management Across Multi-Step Tasks and AI Collaboration Patterns ([v0.3.5](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.3.5))
 - Chapter 3 — Complete Chapter: Engineering Communication with AI ([v0.3.6](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.3.6))
+- Chapter 4 — Section 1: The Evolution of .NET and the Architectural Consequences of Structural Shifts ([v0.4.0](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.4.0))
 
 ### Planned
 
@@ -89,7 +90,7 @@
 
 **Topics:**
 
-1. The Evolution of .NET
+1. [The Evolution of .NET](book/chapters/Chapter-04/sections/section-01.en.md)
 2. The ASP.NET Core Ecosystem
 3. Building Maintainable Enterprise Applications
 4. Layered Architecture Revisited
