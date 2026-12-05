@@ -31,6 +31,7 @@
 - الفصل 3 — القسم 6: إدارة الحالة عبر المهام متعددة الخطوات وأنماط التعاون مع AI ([v0.3.5](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.3.5))
 - الفصل 3 — الفصل الكامل: التواصل الهندسي مع الذكاء الاصطناعي ([v0.3.6](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.3.6))
 - الفصل 4 — القسم 1: تطور منصة .NET والأثر المعماري للتحولات الهيكلية ([v0.4.0](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.4.0))
+- الفصل 4 — القسم 2: بناء تطبيقات مؤسساتية قابلة للصيانة والمعمارية متعددة الطبقات ([v0.4.1](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.4.1))
 
 ### المخطط للنشر
 
@@ -94,7 +95,7 @@
 
 1. [تطور منصة .NET.](book/chapters/Chapter-04/sections/section-01.ar.md)
 2. منظومة ASP.NET Core البيئية (Ecosystem).
-3. بناء تطبيقات مؤسساتية (Enterprise Apps) قابلة للصيانة.
+3. [بناء تطبيقات مؤسساتية (Enterprise Apps) قابلة للصيانة.](book/chapters/Chapter-04/sections/section-02.ar.md)
 4. مراجعة المعمارية متعددة الطبقات (Layered Architecture Revisited).
 5. أساسيات المعمارية النظيفة (Clean Architecture).
 6. أساسيات المعمارية السداسية (Hexagonal Architecture).

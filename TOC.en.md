@@ -29,6 +29,7 @@
 - Chapter 3 — Section 6: State Management Across Multi-Step Tasks and AI Collaboration Patterns ([v0.3.5](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.3.5))
 - Chapter 3 — Complete Chapter: Engineering Communication with AI ([v0.3.6](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.3.6))
 - Chapter 4 — Section 1: The Evolution of .NET and the Architectural Consequences of Structural Shifts ([v0.4.0](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.4.0))
+- Chapter 4 — Section 2: Building Maintainable Enterprise Applications and Layered Architecture ([v0.4.1](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.4.1))
 
 ### Planned
 
@@ -92,7 +93,7 @@
 
 1. [The Evolution of .NET](book/chapters/Chapter-04/sections/section-01.en.md)
 2. The ASP.NET Core Ecosystem
-3. Building Maintainable Enterprise Applications
+3. [Building Maintainable Enterprise Applications](book/chapters/Chapter-04/sections/section-02.en.md)
 4. Layered Architecture Revisited
 5. Clean Architecture Fundamentals
 6. Hexagonal Architecture Fundamentals
