@@ -33,6 +33,7 @@
 - الفصل 4 — القسم 1: تطور منصة .NET والأثر المعماري للتحولات الهيكلية ([v0.4.0](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.4.0))
 - الفصل 4 — القسم 2: بناء تطبيقات مؤسساتية قابلة للصيانة والمعمارية متعددة الطبقات ([v0.4.1](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.4.1))
 - الفصل 4 — القسم 3: المعمارية النظيفة، المعمارية السداسية، وقاعدة التبعية ([v0.4.2](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.4.2))
+- الفصل 4 — القسم 4: فصل الاهتمامات: حدود الوحدات والشرائح العمودية ([v0.4.3](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.4.3))
 
 ### المخطط للنشر
 
@@ -100,7 +101,7 @@
 4. [مراجعة المعمارية متعددة الطبقات (Layered Architecture Revisited).](book/chapters/Chapter-04/sections/section-03.ar.md)
 5. أساسيات المعمارية النظيفة (Clean Architecture).
 6. أساسيات المعمارية السداسية (Hexagonal Architecture).
-7. فصل الاهتمامات (Separation of Concerns).
+7. [فصل الاهتمامات (Separation of Concerns).](book/chapters/Chapter-04/sections/section-04.ar.md)
 8. حقن التبعية (Dependency Injection) على نطاق واسع.
 9. الحدود المعمارية (Architectural Boundaries).
 
