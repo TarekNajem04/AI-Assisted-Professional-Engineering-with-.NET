@@ -32,6 +32,7 @@
 - Chapter 4 — Section 2: Building Maintainable Enterprise Applications and Layered Architecture ([v0.4.1](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.4.1))
 - Chapter 4 — Section 3: Clean Architecture, Hexagonal Architecture, and the Dependency Rule ([v0.4.2](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.4.2))
 - Chapter 4 — Section 4: Separation of Concerns: Module Boundaries and Feature Slices ([v0.4.3](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.4.3))
+- Chapter 4 — Section 5: Dependency Injection at Scale — When the Container Becomes the Architecture ([v0.4.4](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.4.4))
 
 ### Planned
 
@@ -100,7 +101,7 @@
 5. Clean Architecture Fundamentals
 6. Hexagonal Architecture Fundamentals
 7. [Separation of Concerns](book/chapters/Chapter-04/sections/section-04.en.md)
-8. Dependency Injection at Scale
+8. [Dependency Injection at Scale](book/chapters/Chapter-04/sections/section-05.en.md)
 9. Architectural Boundaries
 
 ---
