@@ -36,6 +36,7 @@
 - الفصل 4 — القسم 4: فصل الاهتمامات: حدود الوحدات والشرائح العمودية ([v0.4.3](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.4.3))
 - الفصل 4 — القسم 5: حقن التبعيات على نطاق واسع — حين يصبح الحقل هو الهيكل المعماري ([v0.4.4](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.4.4))
 - الفصل 4 — القسم 6: الحدود المعمارية — حيث تُلزَم القواعد وحيث تنثني ([v0.4.5](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.4.5))
+- الفصل 4 — الفصل الكامل: أساسيات معمارية .NET الحديثة ([v0.4.6](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.4.6))
 
 ### المخطط للنشر
 

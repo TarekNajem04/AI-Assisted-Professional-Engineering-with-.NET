@@ -34,6 +34,7 @@
 - Chapter 4 — Section 4: Separation of Concerns: Module Boundaries and Feature Slices ([v0.4.3](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.4.3))
 - Chapter 4 — Section 5: Dependency Injection at Scale — When the Container Becomes the Architecture ([v0.4.4](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.4.4))
 - Chapter 4 — Section 6: Architectural Boundaries: Where Rules Hold and Where They Bend ([v0.4.5](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.4.5))
+- Chapter 4 — Complete Chapter: Modern .NET Architecture Fundamentals ([v0.4.6](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.4.6))
 
 ### Planned
 
