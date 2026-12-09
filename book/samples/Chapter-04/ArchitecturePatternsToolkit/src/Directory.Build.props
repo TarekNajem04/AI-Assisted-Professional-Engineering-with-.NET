@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- Source projects must compile warning-free; -warnaserror is also used in verification. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+</Project>

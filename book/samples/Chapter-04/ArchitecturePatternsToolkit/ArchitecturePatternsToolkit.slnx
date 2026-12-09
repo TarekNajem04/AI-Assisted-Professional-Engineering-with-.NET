@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="src/ArchitecturePatternsToolkit.Domain/ArchitecturePatternsToolkit.Domain.csproj" />
+  <Project Path="src/ArchitecturePatternsToolkit.Application/ArchitecturePatternsToolkit.Application.csproj" />
+  <Project Path="src/ArchitecturePatternsToolkit.Infrastructure/ArchitecturePatternsToolkit.Infrastructure.csproj" />
+  <Project Path="src/ArchitecturePatternsToolkit.Api/ArchitecturePatternsToolkit.Api.csproj" />
+  <Project Path="tests/ArchitecturePatternsToolkit.ArchTests/ArchitecturePatternsToolkit.ArchTests.csproj" />
+  <Project Path="tests/ArchitecturePatternsToolkit.UnitTests/ArchitecturePatternsToolkit.UnitTests.csproj" />
+  <Project Path="tests/ArchitecturePatternsToolkit.IntegrationTests/ArchitecturePatternsToolkit.IntegrationTests.csproj" />
+</Solution>

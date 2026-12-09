@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>ArchitecturePatternsToolkit.Api</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ArchitecturePatternsToolkit.Application\ArchitecturePatternsToolkit.Application.csproj" />
+    <ProjectReference Include="..\ArchitecturePatternsToolkit.Domain\ArchitecturePatternsToolkit.Domain.csproj" />
+    <ProjectReference Include="..\ArchitecturePatternsToolkit.Infrastructure\ArchitecturePatternsToolkit.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

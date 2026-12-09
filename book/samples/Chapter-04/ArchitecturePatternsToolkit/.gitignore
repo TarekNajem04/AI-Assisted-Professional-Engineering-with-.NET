@@ -1,0 +1,7 @@
+# book/samples/Chapter-04/ArchitecturePatternsToolkit/.gitignore
+bin/
+obj/
+TestResults/
+*.user
+*.suo
+run.*.log
