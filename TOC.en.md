@@ -35,6 +35,7 @@
 - Chapter 4 — Section 5: Dependency Injection at Scale — When the Container Becomes the Architecture ([v0.4.4](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.4.4))
 - Chapter 4 — Section 6: Architectural Boundaries: Where Rules Hold and Where They Bend ([v0.4.5](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.4.5))
 - Chapter 4 — Complete Chapter: Modern .NET Architecture Fundamentals ([v0.4.6](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.4.6))
+- Chapter 5 — Section 1: Strategic Design Fundamentals ([v0.5.0](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.5.0))
 
 ### Planned
 
@@ -112,7 +113,7 @@
 
 **Topics:**
 
-1. Strategic Design Fundamentals
+1. [Strategic Design Fundamentals](book/chapters/Chapter-05/sections/section-01.en.md)
 2. Ubiquitous Language
 3. Bounded Contexts
 4. Context Mapping
