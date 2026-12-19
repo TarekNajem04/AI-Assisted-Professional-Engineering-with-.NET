@@ -38,6 +38,7 @@
 - الفصل 4 — القسم 6: الحدود المعمارية — حيث تُلزَم القواعد وحيث تنثني ([v0.4.5](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.4.5))
 - الفصل 4 — الفصل الكامل: أساسيات معمارية .NET الحديثة ([v0.4.6](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.4.6))
 - الفصل 5 — القسم 1: أسس التصميم الاستراتيجي ([v0.5.0](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.5.0))
+- الفصل 5 — القسم 2: اللغة الشاملة ([v0.5.1](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.5.1))
 
 ### المخطط للنشر
 
@@ -118,7 +119,7 @@
 **المواضيع:**
 
 1. [أساسيات التصميم الاستراتيجي (Strategic Design).](book/chapters/Chapter-05/sections/section-01.ar.md)
-2. اللغة الموحدة في كل مكان (Ubiquitous Language).
+2. [اللغة الموحدة في كل مكان (Ubiquitous Language).](book/chapters/Chapter-05/sections/section-02.ar.md)
 3. السياقات المحدودة (Bounded Contexts).
 4. رسم خرائط السياق (Context Mapping).
 5. التجميعات وحدود الاتساق (Aggregates and Consistency Boundaries).

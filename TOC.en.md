@@ -36,6 +36,7 @@
 - Chapter 4 — Section 6: Architectural Boundaries: Where Rules Hold and Where They Bend ([v0.4.5](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.4.5))
 - Chapter 4 — Complete Chapter: Modern .NET Architecture Fundamentals ([v0.4.6](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.4.6))
 - Chapter 5 — Section 1: Strategic Design Fundamentals ([v0.5.0](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.5.0))
+- Chapter 5 — Section 2: Ubiquitous Language ([v0.5.1](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.5.1))
 
 ### Planned
 
@@ -114,7 +115,7 @@
 **Topics:**
 
 1. [Strategic Design Fundamentals](book/chapters/Chapter-05/sections/section-01.en.md)
-2. Ubiquitous Language
+2. [Ubiquitous Language](book/chapters/Chapter-05/sections/section-02.en.md)
 3. Bounded Contexts
 4. Context Mapping
 5. Aggregates and Consistency Boundaries
