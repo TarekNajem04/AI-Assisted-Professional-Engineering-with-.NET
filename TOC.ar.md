@@ -40,6 +40,7 @@
 - الفصل 5 — القسم 1: أسس التصميم الاستراتيجي ([v0.5.0](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.5.0))
 - الفصل 5 — القسم 2: اللغة الشاملة ([v0.5.1](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.5.1))
 - الفصل 5 — القسم 3: الحدود السياقية ورسم خرائط السياق ([v0.5.2](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.5.2))
+- الفصل 5 — القسم 4: المُجمّعات وحدود الاتساق ([v0.5.3](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.5.3))
 
 ### المخطط للنشر
 
@@ -123,7 +124,7 @@
 2. [اللغة الموحدة في كل مكان (Ubiquitous Language).](book/chapters/Chapter-05/sections/section-02.ar.md)
 3. [السياقات المحدودة (Bounded Contexts).](book/chapters/Chapter-05/sections/section-03.ar.md)
 4. رسم خرائط السياق (Context Mapping).
-5. التجميعات وحدود الاتساق (Aggregates and Consistency Boundaries).
+5. [المُجمّعات وحدود الاتساق (Aggregates and Consistency Boundaries).](book/chapters/Chapter-05/sections/section-04.ar.md)
 6. أحداث الدومين (Domain Events).
 7. استخلاص معرفة الدومين باستخدام الذكاء الاصطناعي.
 8. الحفاظ على سلامة الدومين واستقامته.
