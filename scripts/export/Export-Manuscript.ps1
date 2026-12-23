@@ -42,6 +42,11 @@
     The name of the style profile used for formatting the output.
     Default: 'oreilly'
 
+.PARAMETER FixSourceIssues
+    Auto-correct only mechanical source defects (ADR-0003 headers and a
+    missing leading '<' on the Arabic RTL wrapper) before validation.
+    Editorial wording is never rewritten automatically — fix it by hand.
+
 .EXAMPLE
     .\scripts\export\Export-Manuscript.ps1 -SourceFile "C:\Docs\book.md" -StyleProfile "apress"
     Converts the file using a custom style profile.
@@ -63,7 +68,8 @@ param(
     [string]$PdfEngine = 'lualatex',
     [System.Nullable[bool]] $RebuildMermaid = $null,
     [System.Nullable[bool]] $RebuildCovers = $null,
-    [string]$StyleProfile = "oreilly"
+    [string]$StyleProfile = "oreilly",
+    [switch]$FixSourceIssues
 )
 
 $ProjectRoot = Convert-Path ((git rev-parse --show-toplevel).Trim())
@@ -72,6 +78,7 @@ $Imports = @(
     "scripts\export\core\ApplicationContext.ps1",
     "scripts\export\core\Create-ApplicationContext.ps1",
     "scripts\export\shared\Validation.ps1",
+    "scripts\export\shared\Validate-ManuscriptSource.ps1",
     "scripts\export\core\Invoke-Preprocessor.ps1",
     "scripts\export\shared\Write-Log.ps1",
     "scripts\export\preprocessors\CSharpPreprocessor.ps1",
@@ -144,6 +151,23 @@ if (-not $PdfEngine) { $PdfEngine = 'lualatex' }
 Write-Log "---------------------------------------------------------------------------" Banner
 Write-Log "  Manuscript Export System - Professional Book Pipeline" Banner
 Write-Log "---------------------------------------------------------------------------" Banner
+
+# Fail before any side effect: no workspace, output folders, template, or
+# generated asset is touched when the source violates the quality rules.
+Write-Log
+Write-Log "[Stage] Manuscript Quality Gate" Section
+try {
+    $gateArgs = @{
+        SourceFile     = $SourceFile
+        RepositoryRoot = $ProjectRoot
+    }
+    if ($FixSourceIssues) { $gateArgs['FixMechanical'] = $true }
+    [void](Test-ManuscriptSource @gateArgs)
+}
+catch {
+    Write-Error "Manuscript quality gate failed: $($_.Exception.Message)"
+    exit 1
+}
 
 # Always clean placeholders before export (no prompt, only when real files exist)
 try {

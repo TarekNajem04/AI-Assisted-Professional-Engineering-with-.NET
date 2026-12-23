@@ -39,6 +39,9 @@ The pipeline SHALL follow these principles.
                 Markdown
                     │
                     ▼
+        Manuscript Quality Gate
+                    │
+                    ▼
         Markdown Preprocessor
                     │
                     ▼
@@ -67,6 +70,7 @@ Responsible for:
 
 - Reading parameters
 - Loading metadata
+- Running the manuscript quality gate before any side effect
 - Calling preprocessors
 - Selecting renderer
 - Executing Pandoc
@@ -80,6 +84,20 @@ Must NOT contain LaTeX code.
 Must NOT contain CSS.
 
 Must NOT contain engine-specific layout decisions.
+
+---
+
+### Manuscript Quality Gate
+
+`shared/Validate-ManuscriptSource.ps1` is responsible only for rejecting
+invalid source manuscripts before conversion. It reads
+`config/manuscript-quality-rules.json` and checks source location, ADR-0003
+headers, Arabic RTL wrapper, paragraph flow, foreign scripts, rejected wording,
+stray English, and Mermaid ids.
+
+It must not modify editorial wording. `-FixMechanical` is limited to
+unambiguous header/RTL repairs. `tools/Check-Manuscript.ps1` exposes the same
+gate for manual pre-publish checks.
 
 ---
 

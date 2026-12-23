@@ -1,0 +1,230 @@
+{
+  "Version": 1,
+  "Description": "Pre-export manuscript quality gate. Add or correct rules here when an editorial or source-format defect is found; never silently patch published exports.",
+  "AllowedSourceRoots": ["book\\chapters\\", "book\\manifesto\\"],
+  "ForbiddenSourceRoots": ["exports\\docx\\", "exports\\pdf\\", ".tmp\\"],
+  "SectionLayoutMarker": "\\sections\\",
+  "ArabicChapterMarker": "book\\chapters\\",
+  "HeaderRules": [
+    {
+      "Id": "ADR0003-PATH-COMMENT",
+      "Pattern": "\\A\\s*<!--\\s*book[\\\\/].*?-->",
+      "Message": "ADR-0003: remove the leading book/... path comment from the committed source."
+    },
+    {
+      "Id": "ADR0003-YAML-FRONTMATTER",
+      "Pattern": "\\A\\s*---\\s*\\r?\\n",
+      "Message": "ADR-0003: remove YAML front matter from the committed source."
+    },
+    {
+      "Id": "ADR0003-SECTION-METADATA",
+      "Pattern": "SECTION_METADATA",
+      "Message": "ADR-0003: remove the SECTION_METADATA block from the committed source."
+    }
+  ],
+  "Rtl": {
+    "RequiredOpening": "<div dir=\"rtl\">",
+    "RequiredClosing": "</div>"
+  },
+  "ForeignScripts": [
+    {
+      "Id": "FOREIGN-CJK",
+      "Pattern": "[\\p{IsCJKUnifiedIdeographs}\\p{IsCJKCompatibility}\\p{IsHangulSyllables}]",
+      "Message": "Foreign CJK/Hangul character in source."
+    },
+    {
+      "Id": "FOREIGN-CYRILLIC",
+      "Pattern": "\\p{IsCyrillic}",
+      "Message": "Foreign Cyrillic character in source."
+    },
+    {
+      "Id": "FOREIGN-HEBREW",
+      "Pattern": "\\p{IsHebrew}",
+      "Message": "Foreign Hebrew character in source."
+    }
+  ],
+  "NaturalFlow": {
+    "MaxConsecutiveProseLines": 1
+  },
+  "ArabicRules": [
+    {
+      "Id": "AR-001",
+      "Severity": "error",
+      "Pattern": "نموذج إلهي|النماذج الإلهية|إلهي|إلهية",
+      "Suggestion": "نموذج جامع / النماذج الجامعة",
+      "Reason": "Religious wording rejected in native review."
+    },
+    {
+      "Id": "AR-002",
+      "Severity": "error",
+      "Pattern": "الكائن المليء بكل شيء",
+      "Suggestion": "الكائن الجامع",
+      "Reason": "Literal translation artifact."
+    },
+    {
+      "Id": "AR-003",
+      "Severity": "error",
+      "Pattern": "العموداء",
+      "Suggestion": "الأعمدة نفسها",
+      "Reason": "Non-word introduced by translation."
+    },
+    {
+      "Id": "AR-004",
+      "Severity": "error",
+      "Pattern": "مركّباً مُعقّداً",
+      "Suggestion": "فهرساً مركباً",
+      "Reason": "Awkward and imprecise database wording."
+    },
+    {
+      "Id": "AR-005",
+      "Severity": "error",
+      "Pattern": "يُقوّز|يقوز",
+      "Suggestion": "يُشدّد",
+      "Reason": "Non-word introduced by translation."
+    },
+    {
+      "Id": "AR-007",
+      "Severity": "error",
+      "Pattern": "ساقتي",
+      "Suggestion": "سياقي",
+      "Reason": "Incorrect dual form of سياق."
+    },
+    {
+      "Id": "AR-008",
+      "Severity": "error",
+      "Pattern": "مُفَرَّض",
+      "Suggestion": "مفروض",
+      "Reason": "Misspelling."
+    },
+    {
+      "Id": "AR-009",
+      "Severity": "error",
+      "Pattern": "يتشاركان سياقان",
+      "Suggestion": "يشترك سياقان في",
+      "Reason": "Awkward verb-before-subject construction."
+    },
+    {
+      "Id": "AR-010",
+      "Severity": "error",
+      "Pattern": "لا يُحجز",
+      "Suggestion": "يظل قادراً على التطور ضمن سياقه",
+      "Reason": "Unclear supplier/customer meaning."
+    },
+    {
+      "Id": "AR-011",
+      "Severity": "error",
+      "Pattern": "الأوصاف القيمة",
+      "Suggestion": "كائنات القيمة",
+      "Reason": "Wrong translation of value objects."
+    },
+    {
+      "Id": "AR-012",
+      "Severity": "error",
+      "Pattern": "إذا تتطلب",
+      "Suggestion": "إذا تطلبت",
+      "Reason": "Verb/subject agreement error."
+    },
+    {
+      "Id": "AR-013",
+      "Severity": "error",
+      "Pattern": "يعيش فيه المبيعات|يعيش فيه التوصيل|يعيش فيه الفوترة",
+      "Suggestion": "يعيشه فريق المبيعات / التوصيل / الفوترة",
+      "Reason": "Missing agent in the sentence."
+    },
+    {
+      "Id": "AR-014",
+      "Severity": "warning",
+      "Pattern": "القييد",
+      "Suggestion": "القيد",
+      "Reason": "Prefer the shorter, established spelling."
+    },
+    {
+      "Id": "AR-015",
+      "Severity": "error",
+      "Pattern": "مُضمّناً بهيكل",
+      "Suggestion": "مُدمجاً في هيكل",
+      "Reason": "Non-native construction."
+    },
+    {
+      "Id": "AR-016",
+      "Severity": "error",
+      "Pattern": "عدد مستخدمين",
+      "Suggestion": "عدد الفرق التي تستخدم",
+      "Reason": "Broken idafa construction."
+    },
+    {
+      "Id": "AR-017",
+      "Severity": "error",
+      "Pattern": "المساعدات AI",
+      "Suggestion": "مساعدات الذكاء الاصطناعي",
+      "Reason": "Mixed and awkward AI assistant wording."
+    },
+    {
+      "Id": "AR-018",
+      "Severity": "error",
+      "Pattern": "يُسوّع",
+      "Suggestion": "يُضخّم",
+      "Reason": "Non-word introduced by translation."
+    },
+    {
+      "Id": "AR-019",
+      "Severity": "warning",
+      "Pattern": "دائمًا الخيار الأفضل",
+      "Suggestion": "remove the redundant closing sentence",
+      "Reason": "Rhetorical filler."
+    },
+    {
+      "Id": "AR-020",
+      "Severity": "warning",
+      "Pattern": "مخاطر لأن",
+      "Suggestion": "يحمل مخاطرة واضحة لأن",
+      "Reason": "Awkward risk phrasing."
+    },
+    {
+      "Id": "AR-021",
+      "Severity": "error",
+      "Pattern": "هذه المبدأ|هذه القاعدة التي",
+      "Suggestion": "هذا المبدأ / هذه القاعدة التي",
+      "Reason": "Gender agreement error: مبدأ is masculine."
+    },
+    {
+      "Id": "AR-022",
+      "Severity": "error",
+      "Pattern": "سمة DOMAIN|سمة النطاق",
+      "Suggestion": "سلامة DOMAIN",
+      "Reason": "Wrong rendering of domain integrity; established term is سلامة."
+    },
+    {
+      "Id": "AR-023",
+      "Severity": "error",
+      "Pattern": "قبلية وشرطية",
+      "Suggestion": "قبلية وبعدية",
+      "Reason": "Wrong pair for preconditions and postconditions."
+    },
+    {
+      "Id": "AR-024",
+      "Severity": "error",
+      "Pattern": "التطوير المُعتمد على التحديد|يُعرّف التحديد القواعد",
+      "Suggestion": "التطوير الموجه بالمواصفات",
+      "Reason": "Specification is المواصفة in this book (TOC Chapter 06), not التحديد or تقرير."
+    }
+  ],
+  "ArabicForbiddenLatinPhrases": [
+    {
+      "Id": "AR-LATIN-001",
+      "Severity": "error",
+      "Pattern": "\\bconsistently\\b",
+      "Suggestion": "باستمرار",
+      "Reason": "English adverb left inside Arabic prose."
+    },
+    {
+      "Id": "AR-LATIN-002",
+      "Severity": "warning",
+      "Pattern": "\\balways the best choice\\b",
+      "Suggestion": "remove the redundant rhetorical sentence",
+      "Reason": "English filler left inside Arabic prose."
+    }
+  ],
+  "ArabicForbiddenMermaidIds": ["GOD"],
+  "AllowedInlineLatin": ["NET", "AI", "DOMAIN", "ACL", "ADR", "CPU", "DI", "LINQ", "README", "Solution", "AutoMapper", "Entity", "Framework", "Assembly", "Assemblies", "Services", "Modules", "Visibility"]
+}
