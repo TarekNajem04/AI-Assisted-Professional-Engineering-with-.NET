@@ -39,6 +39,7 @@
 - Chapter 5 — Section 2: Ubiquitous Language ([v0.5.1](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.5.1))
 - Chapter 5 — Section 3: Bounded Contexts and Context Mapping ([v0.5.2](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.5.2))
 - Chapter 5 — Section 4: Aggregates and Consistency Boundaries ([v0.5.3](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.5.3))
+- Chapter 5 — Section 5: Domain Events ([v0.5.4](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.5.4))
 
 ### Planned
 
@@ -121,7 +122,7 @@
 3. [Bounded Contexts and Context Mapping](book/chapters/Chapter-05/sections/section-03.en.md)
 4. Context Mapping
 5. [Aggregates and Consistency Boundaries](book/chapters/Chapter-05/sections/section-04.en.md)
-6. Domain Events
+6. [Domain Events](book/chapters/Chapter-05/sections/section-05.en.md)
 7. Extracting Domain Knowledge with AI
 8. Maintaining Domain Integrity
 9. AI-Assisted Domain Modeling
