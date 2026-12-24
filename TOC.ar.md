@@ -42,6 +42,7 @@
 - الفصل 5 — القسم 3: الحدود السياقية ورسم خرائط السياق ([v0.5.2](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.5.2))
 - الفصل 5 — القسم 4: المُجمّعات وحدود الاتساق ([v0.5.3](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.5.3))
 - الفصل 5 — القسم 5: أحداث النطاق ([v0.5.4](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.5.4))
+- الفصل 5 — القسم 6: استخراج معرفة DOMAIN مع AI ([v0.5.5](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.5.5))
 
 ### المخطط للنشر
 
@@ -127,9 +128,9 @@
 4. رسم خرائط السياق (Context Mapping).
 5. [المُجمّعات وحدود الاتساق (Aggregates and Consistency Boundaries).](book/chapters/Chapter-05/sections/section-04.ar.md)
 6. [أحداث النطاق (Domain Events).](book/chapters/Chapter-05/sections/section-05.ar.md)
-7. استخلاص معرفة الدومين باستخدام الذكاء الاصطناعي.
-8. الحفاظ على سلامة الدومين واستقامته.
-9. نمذجة الدومين بمساعدة الذكاء الاصطناعي (AI-Assisted Domain Modeling).
+7. [استخلاص معرفة الدومين باستخدام الذكاء الاصطناعي.](book/chapters/Chapter-05/sections/section-06.ar.md)
+8. [الحفاظ على سلامة الدومين واستقامته.](book/chapters/Chapter-05/sections/section-06.ar.md)
+9. [نمذجة الدومين بمساعدة الذكاء الاصطناعي (AI-Assisted Domain Modeling).](book/chapters/Chapter-05/sections/section-06.ar.md)
 
 ---
 
