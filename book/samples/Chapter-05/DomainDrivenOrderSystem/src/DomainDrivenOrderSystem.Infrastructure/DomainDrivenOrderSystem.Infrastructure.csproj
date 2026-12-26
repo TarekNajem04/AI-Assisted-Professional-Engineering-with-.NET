@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DomainDrivenOrderSystem.Application\DomainDrivenOrderSystem.Application.csproj" />
+    <ProjectReference Include="..\DomainDrivenOrderSystem.Domain\DomainDrivenOrderSystem.Domain.csproj" />
+  </ItemGroup>
+</Project>

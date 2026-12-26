@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\DomainDrivenOrderSystem.Domain\DomainDrivenOrderSystem.Domain.csproj" />
+  </ItemGroup>
+</Project>

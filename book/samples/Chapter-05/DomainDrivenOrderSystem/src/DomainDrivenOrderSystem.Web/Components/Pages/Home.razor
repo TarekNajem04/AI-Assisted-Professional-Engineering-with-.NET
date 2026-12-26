@@ -1,0 +1,225 @@
+@page "/"
+@inject CustomerService Customers
+@inject OrderService Orders
+@inject InMemoryDomainEventPublisher EventPublisher
+
+<PageTitle>DomainDrivenOrderSystem</PageTitle>
+
+<div class="hero">
+    <h1><Icon IconStyle="IconStyle.Solid" IconName="fa-diagram-project" /> Domain-Driven Order System</h1>
+    <p>Verification UI for the Chapter 05 DDD sample. Create a customer, create an order, add items, then move the aggregate through its lifecycle. Domain rules are enforced by the model.</p>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(_message))
+{
+    <div class="notice notice-ok"><Icon IconStyle="IconStyle.Solid" IconName="fa-circle-check" /> @_message</div>
+}
+@if (!string.IsNullOrWhiteSpace(_error))
+{
+    <div class="notice notice-err"><Icon IconStyle="IconStyle.Solid" IconName="fa-triangle-exclamation" /> @_error</div>
+}
+
+<div class="grid">
+    <section class="card">
+        <h2><Icon IconStyle="IconStyle.Solid" IconName="fa-user-plus" /> 1. Create customer</h2>
+        <label>Name</label>
+        <input @bind="_customerName" placeholder="Ada Lovelace" />
+        <label>Email</label>
+        <input @bind="_customerEmail" placeholder="ada@example.com" />
+        <button class="btn" @onclick="CreateCustomerAsync"><Icon IconStyle="IconStyle.Solid" IconName="fa-plus" /> Create customer</button>
+
+        <h3>Customers</h3>
+        @if (_customers.Count == 0)
+        {
+            <p class="muted">No customers yet.</p>
+        }
+        else
+        {
+            <ul class="list">
+                @foreach (var c in _customers)
+                {
+                    <li class="list-item @(c.Id == _selectedCustomerId ? "selected" : "")" @onclick="() => SelectCustomer(c.Id)">
+                        <div><strong>@c.Name</strong> <span class="muted">(@(c.IsActive ? "active" : "inactive"))</span></div>
+                        <div class="mono">@c.Id</div>
+                        <div class="muted">@c.Email</div>
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+
+    <section class="card">
+        <h2><Icon IconStyle="IconStyle.Solid" IconName="fa-cart-shopping" /> 2. Create order</h2>
+        <p class="muted">Selected customer: <span class="mono">@(_selectedCustomerId?.ToString() ?? "(none)")</span></p>
+        <button class="btn" @onclick="CreateOrderAsync" disabled="@(_selectedCustomerId is null)"><Icon IconStyle="IconStyle.Solid" IconName="fa-file-circle-plus" /> Create draft order</button>
+
+        <h3>Add item</h3>
+        <label>Order id</label>
+        <input @bind="_orderIdText" placeholder="paste/select order id" />
+        <label>Product id</label>
+        <input @bind="_productId" placeholder="SKU-100" />
+        <label>Product name</label>
+        <input @bind="_productName" placeholder="Mechanical keyboard" />
+        <div class="row">
+            <div><label>Qty</label><input type="number" min="1" @bind="_quantity" /></div>
+            <div><label>Unit price</label><input type="number" step="0.01" min="0.01" @bind="_unitPrice" /></div>
+            <div><label>Currency</label><input @bind="_currency" /></div>
+        </div>
+        <button class="btn" @onclick="AddItemAsync"><Icon IconStyle="IconStyle.Solid" IconName="fa-cart-plus" /> Add item</button>
+
+        <h3>Lifecycle</h3>
+        <div class="actions">
+            <button class="btn" @onclick="PlaceAsync"><Icon IconStyle="IconStyle.Solid" IconName="fa-paper-plane" /> Place</button>
+            <button class="btn" @onclick="ShipAsync"><Icon IconStyle="IconStyle.Solid" IconName="fa-truck" /> Ship</button>
+            <button class="btn" @onclick="CompleteAsync"><Icon IconStyle="IconStyle.Solid" IconName="fa-flag-checkered" /> Complete</button>
+            <button class="btn danger" @onclick="CancelAsync"><Icon IconStyle="IconStyle.Solid" IconName="fa-ban" /> Cancel</button>
+            <button class="btn secondary" @onclick="LoadOrderAsync"><Icon IconStyle="IconStyle.Solid" IconName="fa-rotate" /> Refresh</button>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2><Icon IconStyle="IconStyle.Solid" IconName="fa-receipt" /> 3. Current order</h2>
+        @if (_currentOrder is null)
+        {
+            <p class="muted">No order loaded.</p>
+        }
+        else
+        {
+            <div class="kv"><span>Status</span><strong class="status">@_currentOrder.Status</strong></div>
+            <div class="kv"><span>Order</span><span class="mono">@_currentOrder.OrderId</span></div>
+            <div class="kv"><span>Customer</span><span class="mono">@_currentOrder.CustomerId</span></div>
+            <div class="kv"><span>Total</span><strong>@_currentOrder.TotalAmount.ToString("0.00") @_currentOrder.Currency</strong></div>
+            <div class="kv"><span>Created</span><span>@_currentOrder.CreatedAt.ToLocalTime()</span></div>
+            <table class="table">
+                <thead><tr><th>Product</th><th>Qty</th><th>Unit</th><th>Line</th></tr></thead>
+                <tbody>
+                @foreach (var item in _currentOrder.Items)
+                {
+                    <tr>
+                        <td>@item.ProductName <span class="muted">(@item.ProductId)</span></td>
+                        <td>@item.Quantity</td>
+                        <td>@item.UnitPrice.ToString("0.00") @item.Currency</td>
+                        <td>@item.LineTotal.ToString("0.00") @item.Currency</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        }
+
+        <h3>Recent domain events</h3>
+        @if (EventPublisher.PublishedEvents.Count == 0)
+        {
+            <p class="muted">No events published yet.</p>
+        }
+        else
+        {
+            <ul class="events">
+                @foreach (var evt in EventPublisher.PublishedEvents.Reverse().Take(12))
+                {
+                    <li><span class="mono">@evt.OccurredAt.ToLocalTime().ToString("HH:mm:ss")</span> — <strong>@evt.GetType().Name</strong></li>
+                }
+            </ul>
+        }
+    </section>
+</div>
+
+@code {
+    private readonly List<CustomerResponse> _customers = [];
+    private Guid? _selectedCustomerId;
+    private OrderResponse? _currentOrder;
+    private string? _message;
+    private string? _error;
+
+    private string _customerName = "Ada Lovelace";
+    private string _customerEmail = "ada@example.com";
+    private string _orderIdText = string.Empty;
+    private string _productId = "SKU-100";
+    private string _productName = "Mechanical keyboard";
+    private int _quantity = 1;
+    private decimal _unitPrice = 149.00m;
+    private string _currency = "USD";
+
+    protected override async Task OnInitializedAsync()
+    {
+        await ReloadCustomersAsync();
+    }
+
+    private async Task ReloadCustomersAsync()
+    {
+        _customers.Clear();
+        _customers.AddRange(await Customers.ListCustomersAsync());
+        if (_selectedCustomerId is null && _customers.Count > 0)
+        {
+            _selectedCustomerId = _customers[0].Id;
+        }
+    }
+
+    private void SelectCustomer(Guid id)
+    {
+        _selectedCustomerId = id;
+        _message = "Customer selected.";
+        _error = null;
+    }
+
+    private async Task CreateCustomerAsync() => await RunAsync(async () =>
+    {
+        var created = await Customers.CreateCustomerAsync(new CreateCustomerRequest(_customerName, _customerEmail));
+        _selectedCustomerId = created.Id;
+        await ReloadCustomersAsync();
+        _message = $"Customer '{created.Name}' created.";
+    });
+
+    private async Task CreateOrderAsync() => await RunAsync(async () =>
+    {
+        if (_selectedCustomerId is null) { throw new DomainRuleException("Select a customer first."); }
+        _currentOrder = await Orders.CreateOrderAsync(new CreateOrderRequest(_selectedCustomerId.Value));
+        _orderIdText = _currentOrder.OrderId.ToString();
+        _message = "Draft order created.";
+    });
+
+    private async Task AddItemAsync() => await RunAsync(async () =>
+    {
+        var id = RequireOrderId();
+        _currentOrder = await Orders.AddItemAsync(id, new AddOrderItemRequest(_productId, _productName, _quantity, _unitPrice, _currency));
+        _message = "Item added (aggregate invariant enforced).";
+    });
+
+    private async Task PlaceAsync() => await MutateAsync(id => Orders.PlaceOrderAsync(id), "Order placed. Domain event recorded.");
+    private async Task ShipAsync() => await MutateAsync(id => Orders.ShipOrderAsync(id), "Order shipped.");
+    private async Task CompleteAsync() => await MutateAsync(id => Orders.CompleteOrderAsync(id), "Order completed.");
+    private async Task CancelAsync() => await MutateAsync(id => Orders.CancelOrderAsync(id), "Order cancelled.");
+
+    private async Task LoadOrderAsync() => await RunAsync(async () =>
+    {
+        var id = RequireOrderId();
+        _currentOrder = await Orders.GetOrderAsync(id);
+        _message = "Order refreshed.";
+    });
+
+    private async Task MutateAsync(Func<Guid, Task<OrderResponse>> action, string success)
+        => await RunAsync(async () => { _currentOrder = await action(RequireOrderId()); _message = success; });
+
+    private Guid RequireOrderId()
+    {
+        if (!Guid.TryParse(_orderIdText, out var id)) { throw new DomainRuleException("Provide a valid order id."); }
+        return id;
+    }
+
+    private async Task RunAsync(Func<Task> action)
+    {
+        try
+        {
+            _error = null;
+            _message = null;
+            await action();
+        }
+        catch (DomainException ex)
+        {
+            _error = ex.Message;
+        }
+        catch (Exception ex)
+        {
+            _error = $"Unexpected error: {ex.Message}";
+        }
+    }
+}

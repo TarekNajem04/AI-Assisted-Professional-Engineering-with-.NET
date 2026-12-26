@@ -1,0 +1,11 @@
+using DomainDrivenOrderSystem.Domain.Model;
+
+namespace DomainDrivenOrderSystem.Application.Abstractions;
+
+public interface ICustomerRepository
+{
+    Task<Customer?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<Customer>> ListAsync(CancellationToken cancellationToken = default);
+    Task AddAsync(Customer customer, CancellationToken cancellationToken = default);
+    Task SaveAsync(Customer customer, CancellationToken cancellationToken = default);
+}
