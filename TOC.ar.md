@@ -43,6 +43,7 @@
 - الفصل 5 — القسم 4: المُجمّعات وحدود الاتساق ([v0.5.3](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.5.3))
 - الفصل 5 — القسم 5: أحداث النطاق ([v0.5.4](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.5.4))
 - الفصل 5 — القسم 6: استخراج معرفة DOMAIN مع AI ([v0.5.5](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.5.5))
+- الفصل 5 — الفصل الكامل: التصميم الموجه بالدومين بمساعدة الذكاء الاصطناعي ([v0.5.6](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.5.6))
 
 ### المخطط للنشر
 

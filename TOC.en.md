@@ -41,6 +41,7 @@
 - Chapter 5 — Section 4: Aggregates and Consistency Boundaries ([v0.5.3](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.5.3))
 - Chapter 5 — Section 5: Domain Events ([v0.5.4](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.5.4))
 - Chapter 5 — Section 6: Extracting Domain Knowledge with AI ([v0.5.5](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.5.5))
+- Chapter 5 — Complete Chapter: Domain-Driven Design with AI Assistance ([v0.5.6](https://github.com/TarekNajem04/AI-Assisted-Professional-Engineering-with-.NET/releases/tag/v0.5.6))
 
 ### Planned
 
